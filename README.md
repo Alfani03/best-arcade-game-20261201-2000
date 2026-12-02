@@ -1,29 +1,23 @@
-# Ember Garden — a lantern-beetle arcade harvest
+# Lumen Moth — Lantern Run
 [![make.fun · best-arcade-game-20261201-2000](https://make.fun/badge/best-arcade-game-20261201-2000.svg)](https://make.fun/bounty/best-arcade-game-20261201-2000?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000)
 [![rank](https://make.fun/badge/best-arcade-game-20261201-2000/Alfani03/best-arcade-game-20261201-2000/rank.svg)](https://make.fun/bounty/best-arcade-game-20261201-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000)
 [![reward](https://make.fun/badge/best-arcade-game-20261201-2000/Alfani03/best-arcade-game-20261201-2000/reward.svg)](https://make.fun/bounty/best-arcade-game-20261201-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-arcade-game-20261201-2000)
 
-Pip the lantern beetle guards the night garden. Blight spores drift down
-out of the dark — shoot them with pollen, grab the falling dewdrops, and
-survive wave after wave as the blight thickens.
+An original arcade game: guide a glowmoth through a night garden, gather
+pollen, dodge thornwasps, dusk mites and thorn seeds, and shoot light pulses.
+Collecting pollen close to a wasp pays a +25 Dare bonus, and quick collections
+build a combo multiplier. Wasps drop power-ups — Shield Lantern (one free hit),
+Rapid Light (double fire, 8s), Pollen Magnet (8s) — and every 5th wave the
+Thorn Queen boss arrives with a health bar and seed attacks; beating her pays
++200. Waves get faster and denser; three lives, instant restart, best score saved.
 
-## How it plays
+## How to play
 
-- **Move:** arrows / WASD / mouse. **Shoot:** Space or click.
-  **Dash:** Shift — a short invulnerable burst that pops spores it crosses.
-  **Pause:** P. **Mute:** M. **Instant restart:** R.
-- **Score** sits at the top, **lives** as hearts in the top-right corner,
-  **wave** at the top-left. Game over shows the final score, the wave
-  reached, and the spore that took Pip down.
-- **Risk pays:** kills up close score double (**BRAVE!**), grazing a
-  spore is +5, and every kill inside 2.5 s builds the combo multiplier
-  (up to x5). A hot combo fires twin bolts.
-- **Waves escalate:** motes drift, wisps weave, pods split in two when
-  popped, armoured husks take three hits and may drop a heart. A spore
-  that lands breaks your combo — don't let the garden go dark.
-- **Sound** is synthesized live with WebAudio (original blips, chimes
-  and a quiet pentatonic loop). No audio files, no network, nothing to
-  download — the whole game is static files under `game/`.
+- Move: Arrow keys / WASD / mouse
+- Shoot: Space / click
+- Pause: P — Mute: M — Restart after game over: R or click
+- Score is at the top, lives (hearts) top right, wave top left.
+- Game over shows the final score, wave reached, wasps down and best combo.
 
 ## Run it
 
@@ -32,8 +26,26 @@ node serve.ts
 # open http://localhost:8080
 ```
 
-Screenshots are real renders of the game's own code, staged with
-`?shot=title|play|wave|over&seed=7` (see `shots.json`).
+Or hand it in:
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+## Files
+
+- `game/index.html` — the page, canvas only, no network
+- `game/src/config.js` — tuning and wave table
+- `game/src/audio.js` — WebAudio synth sounds and music, no audio files
+- `game/src/input.js` — keyboard, mouse and touch
+- `game/src/entities.js` — moth, wasps, seeds, pollen, bullets, sparks
+- `game/src/waves.js` — wave director and spawning
+- `game/src/powerups.js` — Shield / Rapid / Magnet drops and timers
+- `game/src/boss.js` — Thorn Queen boss movement and seed attacks
+- `game/src/render.js` — all drawing, HUD, title and game-over screens
+- `game/src/main.js` — loop, collisions and scoring
+- `game/src/shots.js` — deterministic screenshot staging (`?shot=start|play|boss|end`)
+- `main.ts` — copies `game/` + `screenshots/` to `/output` and writes `dossier.json`
 
 ## License
 
